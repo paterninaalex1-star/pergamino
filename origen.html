@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Origen — Pergamino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,600;1,6..96,700&family=Raleway:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{cinzel:['Bodoni Moda','serif'],cormorant:['Bodoni Moda','serif'],body:['Raleway','sans-serif'],mono:['Space Mono','monospace']}}}}</script>
+  <link rel="stylesheet" href="assets/css/custom.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body class="text-[#F5F0E8]" style="background:transparent">
+
+<!-- ===== VIDEO FIJO — granos de café detrás de toda la página ===== -->
+<div style="position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none">
+  <video autoplay muted loop playsinline
+         style="width:100%;height:100%;object-fit:cover">
+    <source src="assets/video/cafe-granos.mp4" type="video/mp4">
+  </video>
+  <!-- Overlay: ajusta la opacidad para controlar cuánto se ven los granos -->
+  <div style="position:absolute;inset:0;background:rgba(0,0,0,0.62)"></div>
+</div>
+
+<!-- Contenido por encima del video -->
+<div style="position:relative;z-index:1">
+
+<!-- AGE GATE -->
+<div id="age-gate" class="fixed inset-0 z-[200] bg-[#0A0A0A] items-center justify-center" style="display:none">
+  <div class="text-center max-w-xs px-8">
+    <p class="region-label text-[#D4A857] mb-8 tracking-[0.3em]">PERGAMINO</p>
+    <h2 class="font-cinzel text-xl text-[#F5F0E8] leading-snug mb-8" data-i18n="age_gate.title">¿Tienes 18 años o más?</h2>
+    <div class="flex gap-4 justify-center mb-6">
+      <button id="age-yes" class="btn-primary" data-i18n="age_gate.yes">Entrar</button>
+      <button id="age-no"  class="btn-ghost"   data-i18n="age_gate.no">Salir</button>
+    </div>
+    <p class="font-body text-[#B8AE9C] text-xs leading-relaxed" data-i18n="age_gate.disclaimer">No selecciones esta opción si compartes el dispositivo con menores.</p>
+  </div>
+</div>
+
+<!-- BUY MODAL -->
+<div id="buy-modal" class="fixed inset-0 z-[150] hidden" style="background:rgba(0,0,0,0.88)">
+  <div class="flex items-center justify-center min-h-screen px-4">
+    <div id="buy-modal-inner" class="bg-[#0A0A0A] border border-[#2A2520] w-full max-w-md p-8 relative">
+      <button id="buy-modal-close" class="absolute top-5 right-5 font-mono text-[#B8AE9C] hover:text-[#F5F0E8] text-xl leading-none transition-colors">×</button>
+      <div data-form-content>
+        <p class="region-label text-[#D4A857] mb-5">PERGAMINO</p>
+        <h3 class="font-cinzel text-lg text-[#F5F0E8] mb-3" data-i18n="buy_modal.title">Próximamente disponible.</h3>
+        <p class="font-body text-[#B8AE9C] text-sm leading-relaxed mb-6" data-i18n="buy_modal.body">Pergamino llega a Bruselas en los próximos meses.</p>
+        <div class="flex gap-2">
+          <input type="email" class="input-field flex-1" placeholder="tu@correo.com" data-i18n="buy_modal.email_placeholder">
+          <button data-avisame class="btn-primary whitespace-nowrap" data-i18n="buy_modal.cta">Avísame</button>
+        </div>
+      </div>
+      <div data-form-success class="hidden text-center py-6">
+        <p class="font-cinzel text-[#D4A857] text-base tracking-wide" data-i18n="buy_modal.success">Recibido. Te avisamos.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="fixed top-0 left-0 right-0 z-[100] bg-[#0A0A0A]/96 border-b border-[#2A2520]" style="backdrop-filter:blur(8px)">
+  <nav class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="index.html" class="font-cinzel text-lg tracking-[0.18em] text-[#F5F0E8] hover:text-[#D4A857] transition-colors">PERGAMINO</a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="index.html"             class="region-label text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors" data-i18n="nav.inicio">INICIO</a>
+      <a href="ediciones.html"         class="region-label text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors" data-i18n="nav.ediciones">EDICIONES</a>
+      <a href="origen.html"            class="region-label text-[#D4A857]"                                        data-i18n="nav.origen">ORIGEN</a>
+      <a href="donde-encontrarla.html" class="region-label text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors" data-i18n="nav.donde">DÓNDE ENCONTRARLA</a>
+    </div>
+    <div class="flex items-center gap-5">
+      <div class="flex items-center gap-1 font-mono text-xs">
+        <button data-lang="es" class="text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors">ES</button><span class="text-[#2A2520]">·</span>
+        <button data-lang="fr" class="text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors">FR</button><span class="text-[#2A2520]">·</span>
+        <button data-lang="en" class="text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors">EN</button>
+      </div>
+      <button id="menu-toggle" class="md:hidden text-[#B8AE9C]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobile-menu" class="hidden md:hidden border-t border-[#2A2520] bg-[#0A0A0A] px-6 py-5 flex flex-col gap-4">
+    <a href="index.html"             class="region-label text-[#B8AE9C]" data-i18n="nav.inicio">INICIO</a>
+    <a href="ediciones.html"         class="region-label text-[#B8AE9C]" data-i18n="nav.ediciones">EDICIONES</a>
+    <a href="origen.html"            class="region-label text-[#D4A857]" data-i18n="nav.origen">ORIGEN</a>
+    <a href="donde-encontrarla.html" class="region-label text-[#B8AE9C]" data-i18n="nav.donde">DÓNDE ENCONTRARLA</a>
+  </div>
+</header>
+
+<main class="pt-16">
+
+  <!-- HERO -->
+  <section class="relative flex flex-col items-center justify-center border-b border-[#2A2520]" style="min-height:100vh">
+    <div class="text-center px-6 max-w-3xl mx-auto">
+      <p class="region-label text-[#D4A857] mb-8 tracking-[0.3em]">EL ORIGEN</p>
+      <h1 class="display-hero text-[#F5F0E8] max-w-2xl mx-auto" data-i18n="origen.hero_title">¿Por qué llamamos así a una cerveza?</h1>
+    </div>
+    <div class="scroll-indicator absolute bottom-10 left-1/2 -translate-x-1/2 scroll-bob">
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- QUÉ ES EL PERGAMINO -->
+  <section class="py-28 md:py-36 border-b border-[#2A2520]" data-reveal>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <div class="img-placeholder h-64 md:h-80">
+          <img src="assets/img/logo-emblem.png" alt="Emblema Pergamino" class="w-full h-full object-contain p-12" onerror="this.style.display='none'">
+        </div>
+        <div class="max-w-lg">
+          <p class="region-label text-[#B8AE9C] mb-6" data-i18n="origen.que_es_title">Qué es el pergamino</p>
+          <p class="font-body text-[#B8AE9C] text-sm leading-relaxed mb-6" data-i18n="origen.que_es_1">En el café hay capas. La pulpa exterior, el mucílago dulce, la cáscara dura y, debajo de todo, una membrana fina, casi traslúcida, que envuelve el grano hasta el momento del tostado. Esa membrana se llama pergamino.</p>
+          <p class="font-body text-[#B8AE9C] text-sm leading-relaxed mb-10" data-i18n="origen.que_es_2">Para un cafetero, retirar el pergamino es parte del oficio. Para un cervecero, ese nombre no aparece en la receta. Pergamino existe porque alguien decidió que esa capa también podía estar en una botella.</p>
+          <blockquote class="editorial-quote text-[#F5F0E8] rule-top pt-8" data-i18n="origen.que_es_quote">No reinventamos la cerveza. Reinventamos lo que entra en ella.</blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAS TRES REGIONES -->
+  <section class="py-28 md:py-36 border-b border-[#2A2520]" data-reveal>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-xl mb-16">
+        <p class="region-label text-[#B8AE9C] mb-5" data-i18n="origen.regiones_title">Las tres regiones</p>
+        <p class="font-cormorant italic text-[#F5F0E8] text-xl md:text-2xl mb-6" data-i18n="origen.regiones_intro">El mismo grano cambia de carácter según dónde nace.</p>
+        <p class="font-body text-[#B8AE9C] text-sm leading-relaxed" data-i18n="origen.regiones_body">Cada edición de Pergamino se elabora con café de una región distinta de Colombia. No es una decisión de marketing — es lo que pasa cuando un mismo proceso encuentra tres tierras diferentes.</p>
+      </div>
+
+      <div class="space-y-0">
+        <!-- Pereira -->
+        <div class="border border-[#2A2520] p-8 md:p-10 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 hover:border-[#D4A857] transition-colors">
+          <div>
+            <p class="region-label text-[#D4A857] mb-2" data-i18n="origen.p_title">PEREIRA · Eje Cafetero</p>
+            <p class="font-mono text-[#B8AE9C] text-[10px] tracking-wider" data-i18n="origen.p_sub">Departamento de Risaralda · 1.400 metros · Clima templado</p>
+          </div>
+          <div class="md:col-span-2">
+            <p class="font-body text-[#B8AE9C] text-sm leading-relaxed" data-i18n="origen.p_body">Pereira es la puerta del Paisaje Cultural Cafetero declarado Patrimonio de la Humanidad en 2011. En sus laderas volcánicas, el café produce tazas equilibradas, con notas a caramelo y café tostado clásico. Es el café que el mundo aprende a reconocer cuando aprende la palabra Colombia.</p>
+          </div>
+        </div>
+        <!-- Huila -->
+        <div class="border border-t-0 border-[#2A2520] p-8 md:p-10 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 hover:border-[#B08A6A] transition-colors">
+          <div>
+            <p class="region-label text-[#B08A6A] mb-2" data-i18n="origen.h_title">HUILA · Sur de Colombia</p>
+            <p class="font-mono text-[#B8AE9C] text-[10px] tracking-wider" data-i18n="origen.h_sub">Departamento del Huila · 1.700 metros · Clima frío-templado</p>
+          </div>
+          <div class="md:col-span-2">
+            <p class="font-body text-[#B8AE9C] text-sm leading-relaxed" data-i18n="origen.h_body">Huila es hoy uno de los departamentos de café de especialidad más premiados del país. Su altitud obliga al grano a madurar más despacio, lo que concentra azúcares y produce tazas con notas a cacao y panela. Menos amargor, más dulzura natural.</p>
+          </div>
+        </div>
+        <!-- Sierra Nevada -->
+        <div class="border border-t-0 border-[#2A2520] p-8 md:p-10 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 hover:border-[#C8102E] transition-colors">
+          <div>
+            <p class="region-label text-[#C8102E] mb-2" data-i18n="origen.s_title">SIERRA NEVADA · Caribe colombiano</p>
+            <p class="font-mono text-[#B8AE9C] text-[10px] tracking-wider" data-i18n="origen.s_sub">Departamentos de Magdalena, Cesar y La Guajira · 1.900 metros · Influencia marítima</p>
+          </div>
+          <div class="md:col-span-2">
+            <p class="font-body text-[#B8AE9C] text-sm leading-relaxed" data-i18n="origen.s_body">La Sierra Nevada de Santa Marta es la montaña costera más alta del mundo y territorio ancestral de los pueblos indígenas Kogui, Arhuaco, Wiwa y Kankuamo. El café crece en la frontera entre montaña y mar, en una de las regiones más biodiversas del planeta. El resultado son cafés densos, con acidez marcada y final largo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO SE HACE -->
+  <section class="py-28 md:py-36 border-b border-[#2A2520]" data-reveal>
+    <div class="max-w-7xl mx-auto px-6">
+      <p class="region-label text-[#B8AE9C] mb-16" data-i18n="origen.como_title">Cómo se hace</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-0">
+
+        <div class="border border-[#2A2520] p-8 md:p-10 hover:border-[#D4A857] transition-colors">
+          <p class="step-number mb-6" data-i18n="origen.paso1_title">1. En la finca.</p>
+          <div class="img-placeholder h-40 mb-6">
+            <img src="assets/img/labels-three-back.png" alt="" class="w-full h-full object-contain opacity-60" onerror="this.style.display='none'">
+          </div>
+          <p class="font-body text-[#B8AE9C] text-sm leading-relaxed" data-i18n="origen.paso1_body">El café se cosecha a mano, se procesa por vía húmeda y se seca al sol hasta llegar a su estado pergamino. Tostamos el grano en su región de origen, no en destino. La altitud y el agua donde creció siguen estando en la taza.</p>
+        </div>
+
+        <div class="border border-t-0 md:border-t md:border-l-0 border-[#2A2520] p-8 md:p-10 hover:border-[#D4A857] transition-colors">
+          <p class="step-number mb-6" data-i18n="origen.paso2_title">2. En la cervecería.</p>
+          <div class="img-placeholder h-40 mb-6">
+            <img src="assets/img/bottle-caps-grid.png" alt="" class="w-full h-full object-contain opacity-60" onerror="this.style.display='none'">
+          </div>
+          <p class="font-body text-[#B8AE9C] text-sm leading-relaxed" data-i18n="origen.paso2_body">Cuatro ingredientes: agua, malta de cebada, lúpulo, café pergamino tostado. Fermentación lenta, sin pasteurización térmica intensiva, sin filtrado agresivo, sin aditivos. Cada lote pasa el tiempo que necesita.</p>
+        </div>
+
+        <div class="border border-t-0 md:border-t md:border-l-0 border-[#2A2520] p-8 md:p-10 hover:border-[#D4A857] transition-colors">
+          <p class="step-number mb-6" data-i18n="origen.paso3_title">3. En la botella.</p>
+          <div class="img-placeholder h-40 mb-6">
+            <img src="assets/img/bottles-three-necks.png" alt="" class="w-full h-full object-contain opacity-60" onerror="this.style.display='none'">
+          </div>
+          <p class="font-body text-[#B8AE9C] text-sm leading-relaxed" data-i18n="origen.paso3_body">Vidrio negro de 330 ml. El color de la botella protege la cerveza de la luz; el etiquetado se imprime sobre papel grabado para que la textura cuente lo mismo que el contenido.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOMBIA + BÉLGICA -->
+  <section class="py-28 md:py-36 border-b border-[#2A2520]" data-reveal>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-2xl">
+        <p class="region-label text-[#B8AE9C] mb-6" data-i18n="origen.colombia_title">Colombia + Bélgica</p>
+        <p class="font-body text-[#B8AE9C] text-sm leading-relaxed" data-i18n="origen.colombia_body">Colombia produce uno de los cafés con más reconocimiento del mundo. Bélgica produce una de las cervezas con más historia del mundo. Pergamino une las dos tradiciones en una sola botella sin pedirle a ninguna que renuncie a lo que la hace única.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="py-28 md:py-36" data-reveal>
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <p class="font-cormorant italic text-[#B8AE9C] text-xl md:text-2xl mb-10" data-i18n="origen.cierre_quote">El mejor sabor también vive en los detalles.</p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="ediciones.html" class="btn-primary">Ver las ediciones</a>
+        <a href="donde-encontrarla.html" class="btn-ghost">Dónde encontrarla</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="rule-top" data-reveal>
+  <div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-14">
+      <div>
+        <p class="font-cinzel text-lg tracking-[0.15em] text-[#F5F0E8] mb-4">PERGAMINO</p>
+        <p class="font-body text-[#B8AE9C] text-xs leading-relaxed" data-i18n="footer.tagline">Cerveza artesanal con Café Pergamino colombiano. Hecha en lotes pequeños.</p>
+      </div>
+      <div>
+        <p class="region-label text-[#B8AE9C] mb-5" data-i18n="footer.col_pergamino">Pergamino</p>
+        <div class="flex flex-col gap-3">
+          <a href="ediciones.html"         class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.ediciones">Ediciones</a>
+          <a href="origen.html"            class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.origen">Origen</a>
+          <a href="donde-encontrarla.html" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.donde">Dónde encontrarla</a>
+          <a href="mailto:hola@pergamino.beer" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.contacto">Contacto</a>
+        </div>
+      </div>
+      <div>
+        <p class="region-label text-[#B8AE9C] mb-5" data-i18n="footer.col_idioma">Idioma</p>
+        <div class="flex flex-col gap-3">
+          <button data-lang="es" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors text-left">Español</button>
+          <button data-lang="fr" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors text-left">Français</button>
+          <button data-lang="en" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors text-left">English</button>
+        </div>
+      </div>
+      <div>
+        <p class="region-label text-[#B8AE9C] mb-5" data-i18n="footer.col_legal">Legal</p>
+        <div class="flex flex-col gap-3">
+          <a href="#" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.terminos">Términos y condiciones</a>
+          <a href="#" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.privacidad">Política de privacidad</a>
+          <a href="#" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.cookies">Cookies</a>
+          <a href="#" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.responsable">Consumo responsable</a>
+        </div>
+      </div>
+    </div>
+    <div class="rule-top pt-8 space-y-2">
+      <p class="font-body text-xs text-[#B8AE9C] leading-relaxed" data-i18n="footer.disclaimer">El exceso de alcohol es perjudicial para la salud. Prohíbase el expendio de bebidas embriagantes a menores de edad.</p>
+      <p class="font-mono text-[10px] text-[#2A2520]" data-i18n="footer.copyright">© Pergamino. Brewed with Colombian coffee, served in Brussels.</p>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /contenido sobre video -->
+
+<script src="assets/js/age-gate.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/reveal.js"></script>
+</body>
+</html>

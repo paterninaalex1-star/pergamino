@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dónde encontrarla — Pergamino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,600;1,6..96,700&family=Raleway:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{cinzel:['Bodoni Moda','serif'],cormorant:['Bodoni Moda','serif'],body:['Raleway','sans-serif'],mono:['Space Mono','monospace']}}}}</script>
+  <link rel="stylesheet" href="assets/css/custom.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body class="bg-[#0A0A0A] text-[#F5F0E8]">
+
+<!-- AGE GATE -->
+<div id="age-gate" class="fixed inset-0 z-[200] bg-[#0A0A0A] items-center justify-center" style="display:none">
+  <div class="text-center max-w-xs px-8">
+    <p class="region-label text-[#D4A857] mb-8 tracking-[0.3em]">PERGAMINO</p>
+    <h2 class="font-cinzel text-xl text-[#F5F0E8] leading-snug mb-8" data-i18n="age_gate.title">¿Tienes 18 años o más?</h2>
+    <div class="flex gap-4 justify-center mb-6">
+      <button id="age-yes" class="btn-primary" data-i18n="age_gate.yes">Entrar</button>
+      <button id="age-no"  class="btn-ghost"   data-i18n="age_gate.no">Salir</button>
+    </div>
+    <p class="font-body text-[#B8AE9C] text-xs leading-relaxed" data-i18n="age_gate.disclaimer">No selecciones esta opción si compartes el dispositivo con menores.</p>
+  </div>
+</div>
+
+<!-- BUY MODAL -->
+<div id="buy-modal" class="fixed inset-0 z-[150] hidden" style="background:rgba(0,0,0,0.88)">
+  <div class="flex items-center justify-center min-h-screen px-4">
+    <div id="buy-modal-inner" class="bg-[#0A0A0A] border border-[#2A2520] w-full max-w-md p-8 relative">
+      <button id="buy-modal-close" class="absolute top-5 right-5 font-mono text-[#B8AE9C] hover:text-[#F5F0E8] text-xl leading-none transition-colors">×</button>
+      <div data-form-content>
+        <p class="region-label text-[#D4A857] mb-5">PERGAMINO</p>
+        <h3 class="font-cinzel text-lg text-[#F5F0E8] mb-3" data-i18n="buy_modal.title">Próximamente disponible.</h3>
+        <p class="font-body text-[#B8AE9C] text-sm leading-relaxed mb-6" data-i18n="buy_modal.body">Pergamino llega a Bruselas en los próximos meses.</p>
+        <div class="flex gap-2">
+          <input type="email" class="input-field flex-1" placeholder="tu@correo.com" data-i18n="buy_modal.email_placeholder">
+          <button data-avisame class="btn-primary whitespace-nowrap" data-i18n="buy_modal.cta">Avísame</button>
+        </div>
+      </div>
+      <div data-form-success class="hidden text-center py-6">
+        <p class="font-cinzel text-[#D4A857] text-base tracking-wide" data-i18n="buy_modal.success">Recibido. Te avisamos.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="fixed top-0 left-0 right-0 z-[100] bg-[#0A0A0A]/96 border-b border-[#2A2520]" style="backdrop-filter:blur(8px)">
+  <nav class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="index.html" class="font-cinzel text-lg tracking-[0.18em] text-[#F5F0E8] hover:text-[#D4A857] transition-colors">PERGAMINO</a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="index.html"             class="region-label text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors" data-i18n="nav.inicio">INICIO</a>
+      <a href="ediciones.html"         class="region-label text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors" data-i18n="nav.ediciones">EDICIONES</a>
+      <a href="origen.html"            class="region-label text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors" data-i18n="nav.origen">ORIGEN</a>
+      <a href="donde-encontrarla.html" class="region-label text-[#D4A857]"                                        data-i18n="nav.donde">DÓNDE ENCONTRARLA</a>
+    </div>
+    <div class="flex items-center gap-5">
+      <div class="flex items-center gap-1 font-mono text-xs">
+        <button data-lang="es" class="text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors">ES</button><span class="text-[#2A2520]">·</span>
+        <button data-lang="fr" class="text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors">FR</button><span class="text-[#2A2520]">·</span>
+        <button data-lang="en" class="text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors">EN</button>
+      </div>
+      <button id="menu-toggle" class="md:hidden text-[#B8AE9C]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobile-menu" class="hidden md:hidden border-t border-[#2A2520] bg-[#0A0A0A] px-6 py-5 flex flex-col gap-4">
+    <a href="index.html"             class="region-label text-[#B8AE9C]" data-i18n="nav.inicio">INICIO</a>
+    <a href="ediciones.html"         class="region-label text-[#B8AE9C]" data-i18n="nav.ediciones">EDICIONES</a>
+    <a href="origen.html"            class="region-label text-[#B8AE9C]" data-i18n="nav.origen">ORIGEN</a>
+    <a href="donde-encontrarla.html" class="region-label text-[#D4A857]" data-i18n="nav.donde">DÓNDE ENCONTRARLA</a>
+  </div>
+</header>
+
+<main class="pt-16">
+
+  <!-- HERO -->
+  <section class="relative py-28 md:py-36 border-b border-[#2A2520] overflow-hidden">
+    <div class="hero-img-full">
+      <img src="assets/img/bottle-caps-grid.png" alt="Pergamino" class="ken-burns" style="opacity:0.25" onerror="this.style.display='none'">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <p class="region-label text-[#B8AE9C] mb-6">DISTRIBUCIÓN</p>
+      <h1 class="display-hero text-[#F5F0E8] max-w-2xl mb-6" data-i18n="donde.hero_title">Pergamino vive en pocos lugares. Es a propósito.</h1>
+      <p class="font-cormorant italic text-[#B8AE9C] text-lg md:text-xl max-w-xl" data-i18n="donde.hero_sub">Distribución selectiva en Bruselas: bares craft, restaurantes y tiendas gourmet. O directamente en tu casa.</p>
+    </div>
+  </section>
+
+  <!-- MAPA BRUSELAS -->
+  <section class="py-20 border-b border-[#2A2520]" data-reveal>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+        <div>
+          <p class="region-label text-[#B8AE9C] mb-6" data-i18n="donde.map_title">En Bruselas</p>
+          <!-- SVG Map -->
+          <div class="map-container bg-[#0A0A0A] map-pins-wrap">
+            <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px">
+              <!-- Brussels outline -->
+              <path d="M250,55 C315,50 388,82 428,145 C468,208 465,285 438,338 C411,391 355,428 285,435 C215,442 150,415 108,362 C66,309 55,238 74,172 C93,106 145,62 215,57 Z"
+                    fill="none" stroke="#2A2520" stroke-width="1.5"/>
+              <!-- Ring road (inner pentagon) -->
+              <path d="M250,130 C295,128 335,148 350,185 C365,222 352,268 325,292 C298,316 258,322 222,308 C186,294 165,260 168,222 C171,184 200,133 250,130 Z"
+                    fill="none" stroke="#2A2520" stroke-width="0.75" stroke-dasharray="5,4"/>
+              <!-- Radial roads -->
+              <line x1="250" y1="55"  x2="250" y2="435" stroke="#2A2520" stroke-width="0.5" opacity="0.5"/>
+              <line x1="68"  y1="250" x2="470" y2="250" stroke="#2A2520" stroke-width="0.5" opacity="0.5"/>
+              <line x1="105" y1="118" x2="400" y2="385" stroke="#2A2520" stroke-width="0.5" opacity="0.3"/>
+              <line x1="400" y1="115" x2="108" y2="385" stroke="#2A2520" stroke-width="0.5" opacity="0.3"/>
+
+              <!-- Centre pin -->
+              <g class="map-pin">
+                <line x1="248" y1="218" x2="248" y2="200" stroke="#D4A857" stroke-width="1"/>
+                <circle cx="248" cy="222" r="4" fill="#D4A857"/>
+                <text x="256" y="226" fill="#D4A857" font-size="9" font-family="Space Mono, monospace" letter-spacing="1.5">CENTRE</text>
+              </g>
+
+              <!-- Ixelles pin -->
+              <g class="map-pin">
+                <line x1="285" y1="285" x2="285" y2="267" stroke="#D4A857" stroke-width="1"/>
+                <circle cx="285" cy="289" r="4" fill="#D4A857"/>
+                <text x="293" y="293" fill="#D4A857" font-size="9" font-family="Space Mono, monospace" letter-spacing="1.5">IXELLES</text>
+              </g>
+
+              <!-- Saint-Gilles pin -->
+              <g class="map-pin">
+                <line x1="210" y1="310" x2="210" y2="292" stroke="#D4A857" stroke-width="1"/>
+                <circle cx="210" cy="314" r="4" fill="#D4A857"/>
+                <text x="100" y="318" fill="#D4A857" font-size="9" font-family="Space Mono, monospace" letter-spacing="1.5">ST-GILLES</text>
+              </g>
+
+              <!-- Etterbeek pin -->
+              <g class="map-pin">
+                <line x1="325" y1="248" x2="325" y2="230" stroke="#D4A857" stroke-width="1"/>
+                <circle cx="325" cy="252" r="4" fill="#D4A857"/>
+                <text x="333" y="256" fill="#D4A857" font-size="9" font-family="Space Mono, monospace" letter-spacing="1.5">ETTERBEEK</text>
+              </g>
+
+              <!-- N indicator -->
+              <text x="244" y="84" fill="#2A2520" font-size="8" font-family="Space Mono, monospace" letter-spacing="2">N</text>
+              <line x1="248" y1="88" x2="248" y2="96" stroke="#2A2520" stroke-width="0.75"/>
+            </svg>
+          </div>
+        </div>
+        <div class="max-w-sm">
+          <p class="font-body text-[#B8AE9C] text-sm leading-relaxed mb-8" data-i18n="donde.map_note">Los puntos exactos se confirman en la próxima fase de distribución. Si quieres saber cuándo llega a tu zona, déjanos tu correo abajo.</p>
+          <!-- Quick email capture for map -->
+          <div class="flex gap-2">
+            <input type="email" class="input-field flex-1" placeholder="tu@correo.com">
+            <button data-buy class="btn-primary whitespace-nowrap" data-i18n="buy_modal.cta">Avísame</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PEDIR DIRECTAMENTE -->
+  <section class="py-24 border-b border-[#2A2520]" data-reveal>
+    <div class="max-w-7xl mx-auto px-6">
+      <p class="region-label text-[#B8AE9C] mb-12" data-i18n="donde.tienda_title">Pedir directamente</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-0">
+
+        <!-- Individual -->
+        <div class="border border-[#2A2520] p-8 hover:border-[#D4A857] transition-colors">
+          <p class="font-cinzel text-sm tracking-widest text-[#F5F0E8] mb-3" data-i18n="donde.ind_title">Botella individual</p>
+          <p class="font-body text-[#B8AE9C] text-sm leading-relaxed mb-4" data-i18n="donde.ind_body">Elige la edición. 5.5% Alc. Vol. · 330 ml.</p>
+          <p class="font-cinzel text-[#D4A857] text-lg tracking-wide mb-6" data-i18n="donde.ind_price">Desde €4,50</p>
+          <button data-buy class="btn-primary w-full text-center" data-i18n="donde.ind_cta">Pedir</button>
+        </div>
+
+        <!-- Pack 3 -->
+        <div class="border border-t-0 md:border-t md:border-l-0 border-[#2A2520] p-8 hover:border-[#D4A857] transition-colors">
+          <p class="font-cinzel text-sm tracking-widest text-[#F5F0E8] mb-3" data-i18n="donde.pack_title">Pack 3 ediciones</p>
+          <p class="font-body text-[#B8AE9C] text-sm leading-relaxed mb-4" data-i18n="donde.pack_body">Una de cada — Pereira, Huila, Sierra Nevada.</p>
+          <p class="font-cinzel text-[#D4A857] text-lg tracking-wide mb-6" data-i18n="donde.pack_price">€14 – €18</p>
+          <button data-buy class="btn-primary w-full text-center" data-i18n="donde.pack_cta">Pedir el pack</button>
+        </div>
+
+        <!-- Caja de 6 -->
+        <div class="border border-t-0 md:border-t md:border-l-0 border-[#2A2520] p-8 hover:border-[#D4A857] transition-colors">
+          <p class="font-cinzel text-sm tracking-widest text-[#F5F0E8] mb-3" data-i18n="donde.caja_title">Caja de 6</p>
+          <p class="font-body text-[#B8AE9C] text-sm leading-relaxed mb-4" data-i18n="donde.caja_body">Elige una edición o combina.</p>
+          <p class="font-cinzel text-[#D4A857] text-lg tracking-wide mb-6" data-i18n="donde.caja_price">Desde €25</p>
+          <button data-buy class="btn-primary w-full text-center" data-i18n="donde.caja_cta">Pedir caja</button>
+        </div>
+
+      </div>
+
+      <!-- Bottles image -->
+      <div class="img-placeholder h-48 mt-0 border border-t-0 border-[#2A2520]">
+        <img src="assets/img/bottles-three-aligned.png" alt="Las tres ediciones" class="w-full h-full object-contain opacity-60" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </section>
+
+  <!-- SUGERENCIA DE BAR -->
+  <section class="py-24 border-b border-[#2A2520]" data-reveal>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-xl">
+        <p class="region-label text-[#B8AE9C] mb-5" data-i18n="donde.sug_title">¿Tu bar todavía no la tiene?</p>
+        <p class="font-body text-[#B8AE9C] text-sm leading-relaxed mb-10" data-i18n="donde.sug_body">Si tu lugar habitual no tiene Pergamino, podemos hablar con ellos.</p>
+
+        <form id="suggestion-form" class="space-y-4">
+          <input type="text"  class="input-field" data-i18n="donde.sug_bar"    placeholder="Nombre del bar / restaurante / tienda">
+          <input type="text"  class="input-field" data-i18n="donde.sug_ciudad" placeholder="Ciudad o barrio">
+          <input type="email" class="input-field" data-i18n="donde.sug_correo" placeholder="Tu correo">
+          <button type="submit" class="btn-primary" data-i18n="donde.sug_cta">Enviar sugerencia</button>
+        </form>
+
+        <div id="suggestion-success" class="hidden pt-4">
+          <p class="font-cinzel text-[#D4A857] text-sm tracking-wide" data-i18n="donde.sug_success">Recibido. Si hay match con nuestra distribución, te contamos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA PROFESIONALES -->
+  <section class="py-24 border-b border-[#2A2520]" data-reveal>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-xl">
+        <p class="region-label text-[#B8AE9C] mb-5" data-i18n="donde.pro_title">Para profesionales</p>
+        <p class="font-body text-[#B8AE9C] text-sm leading-relaxed mb-8" data-i18n="donde.pro_body">¿Tienes un bar, un restaurante o una tienda gourmet? Pergamino trabaja con puntos seleccionados en Bélgica.</p>
+        <a href="mailto:hola@pergamino.beer" class="btn-primary" data-i18n="donde.pro_cta">Escríbenos a hola@pergamino.beer</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <p class="font-cormorant italic text-[#B8AE9C] text-base" data-i18n="donde.cierre">Pergamino · Cerveza artesanal con Café Pergamino colombiano. Hecha en lotes pequeños, distribuida en Bruselas.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="rule-top" data-reveal>
+  <div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-14">
+      <div>
+        <p class="font-cinzel text-lg tracking-[0.15em] text-[#F5F0E8] mb-4">PERGAMINO</p>
+        <p class="font-body text-[#B8AE9C] text-xs leading-relaxed" data-i18n="footer.tagline">Cerveza artesanal con Café Pergamino colombiano. Hecha en lotes pequeños.</p>
+      </div>
+      <div>
+        <p class="region-label text-[#B8AE9C] mb-5" data-i18n="footer.col_pergamino">Pergamino</p>
+        <div class="flex flex-col gap-3">
+          <a href="ediciones.html"         class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.ediciones">Ediciones</a>
+          <a href="origen.html"            class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.origen">Origen</a>
+          <a href="donde-encontrarla.html" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.donde">Dónde encontrarla</a>
+          <a href="mailto:hola@pergamino.beer" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.contacto">Contacto</a>
+        </div>
+      </div>
+      <div>
+        <p class="region-label text-[#B8AE9C] mb-5" data-i18n="footer.col_idioma">Idioma</p>
+        <div class="flex flex-col gap-3">
+          <button data-lang="es" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors text-left">Español</button>
+          <button data-lang="fr" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors text-left">Français</button>
+          <button data-lang="en" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors text-left">English</button>
+        </div>
+      </div>
+      <div>
+        <p class="region-label text-[#B8AE9C] mb-5" data-i18n="footer.col_legal">Legal</p>
+        <div class="flex flex-col gap-3">
+          <a href="#" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.terminos">Términos y condiciones</a>
+          <a href="#" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.privacidad">Política de privacidad</a>
+          <a href="#" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.cookies">Cookies</a>
+          <a href="#" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.responsable">Consumo responsable</a>
+        </div>
+      </div>
+    </div>
+    <div class="rule-top pt-8 space-y-2">
+      <p class="font-body text-xs text-[#B8AE9C] leading-relaxed" data-i18n="footer.disclaimer">El exceso de alcohol es perjudicial para la salud. Prohíbase el expendio de bebidas embriagantes a menores de edad.</p>
+      <p class="font-mono text-[10px] text-[#2A2520]" data-i18n="footer.copyright">© Pergamino. Brewed with Colombian coffee, served in Brussels.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/age-gate.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/reveal.js"></script>
+</body>
+</html>

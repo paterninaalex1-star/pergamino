@@ -1,0 +1,4 @@
+{
+  "_note": "English translations are implemented in assets/js/i18n.js. This file is a reference copy.",
+  "nav": { "inicio": "HOME", "ediciones": "EDITIONS", "origen": "ORIGIN", "donde": "WHERE TO FIND" }
+}

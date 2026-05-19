@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huila — Edición Café Crema — Pergamino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,600;1,6..96,700&family=Raleway:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{cinzel:['Bodoni Moda','serif'],cormorant:['Bodoni Moda','serif'],body:['Raleway','sans-serif'],mono:['Space Mono','monospace']}}}}</script>
+  <link rel="stylesheet" href="assets/css/custom.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body class="bg-[#0A0A0A] text-[#F5F0E8]">
+
+<!-- AGE GATE -->
+<div id="age-gate" class="fixed inset-0 z-[200] bg-[#0A0A0A] items-center justify-center" style="display:none">
+  <div class="text-center max-w-xs px-8">
+    <p class="region-label text-[#D4A857] mb-8 tracking-[0.3em]">PERGAMINO</p>
+    <h2 class="font-cinzel text-xl text-[#F5F0E8] leading-snug mb-8" data-i18n="age_gate.title">¿Tienes 18 años o más?</h2>
+    <div class="flex gap-4 justify-center mb-6">
+      <button id="age-yes" class="btn-primary" data-i18n="age_gate.yes">Entrar</button>
+      <button id="age-no"  class="btn-ghost"   data-i18n="age_gate.no">Salir</button>
+    </div>
+    <p class="font-body text-[#B8AE9C] text-xs leading-relaxed" data-i18n="age_gate.disclaimer">No selecciones esta opción si compartes el dispositivo con menores.</p>
+  </div>
+</div>
+
+<!-- BUY MODAL -->
+<div id="buy-modal" class="fixed inset-0 z-[150] hidden" style="background:rgba(0,0,0,0.88)">
+  <div class="flex items-center justify-center min-h-screen px-4">
+    <div id="buy-modal-inner" class="bg-[#0A0A0A] border border-[#2A2520] w-full max-w-md p-8 relative">
+      <button id="buy-modal-close" class="absolute top-5 right-5 font-mono text-[#B8AE9C] hover:text-[#F5F0E8] text-xl leading-none transition-colors">×</button>
+      <div data-form-content>
+        <p class="region-label text-[#D4A857] mb-5">PERGAMINO</p>
+        <h3 class="font-cinzel text-lg text-[#F5F0E8] mb-3" data-i18n="buy_modal.title">Próximamente disponible.</h3>
+        <p class="font-body text-[#B8AE9C] text-sm leading-relaxed mb-6" data-i18n="buy_modal.body">Pergamino llega a Bruselas en los próximos meses.</p>
+        <div class="flex gap-2">
+          <input type="email" class="input-field flex-1" placeholder="tu@correo.com" data-i18n="buy_modal.email_placeholder">
+          <button data-avisame class="btn-primary whitespace-nowrap" data-i18n="buy_modal.cta">Avísame</button>
+        </div>
+      </div>
+      <div data-form-success class="hidden text-center py-6">
+        <p class="font-cinzel text-[#D4A857] text-base tracking-wide" data-i18n="buy_modal.success">Recibido. Te avisamos.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="fixed top-0 left-0 right-0 z-[100] bg-[#0A0A0A]/96 border-b border-[#2A2520]" style="backdrop-filter:blur(8px)">
+  <nav class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="index.html" class="font-cinzel text-lg tracking-[0.18em] text-[#F5F0E8] hover:text-[#D4A857] transition-colors">PERGAMINO</a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="index.html"             class="region-label text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors" data-i18n="nav.inicio">INICIO</a>
+      <a href="ediciones.html"         class="region-label text-[#D4A857]"                                        data-i18n="nav.ediciones">EDICIONES</a>
+      <a href="origen.html"            class="region-label text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors" data-i18n="nav.origen">ORIGEN</a>
+      <a href="donde-encontrarla.html" class="region-label text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors" data-i18n="nav.donde">DÓNDE ENCONTRARLA</a>
+    </div>
+    <div class="flex items-center gap-5">
+      <div class="flex items-center gap-1 font-mono text-xs">
+        <button data-lang="es" class="text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors">ES</button><span class="text-[#2A2520]">·</span>
+        <button data-lang="fr" class="text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors">FR</button><span class="text-[#2A2520]">·</span>
+        <button data-lang="en" class="text-[#B8AE9C] hover:text-[#F5F0E8] transition-colors">EN</button>
+      </div>
+      <button id="menu-toggle" class="md:hidden text-[#B8AE9C]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobile-menu" class="hidden md:hidden border-t border-[#2A2520] bg-[#0A0A0A] px-6 py-5 flex flex-col gap-4">
+    <a href="index.html"             class="region-label text-[#B8AE9C]" data-i18n="nav.inicio">INICIO</a>
+    <a href="ediciones.html"         class="region-label text-[#D4A857]" data-i18n="nav.ediciones">EDICIONES</a>
+    <a href="origen.html"            class="region-label text-[#B8AE9C]" data-i18n="nav.origen">ORIGEN</a>
+    <a href="donde-encontrarla.html" class="region-label text-[#B8AE9C]" data-i18n="nav.donde">DÓNDE ENCONTRARLA</a>
+  </div>
+</header>
+
+<main class="pt-16">
+
+  <!-- CABECERA EDICIÓN -->
+  <section class="py-24 border-b border-[#2A2520]" data-reveal>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-14 items-center">
+        <div class="img-placeholder h-[500px] md:h-[600px]">
+          <img src="assets/img/bottle-bronce-solo.png" alt="Edición Café Crema" class="w-full h-full object-contain card-photo" onerror="this.style.display='none'">
+        </div>
+        <div class="max-w-md">
+          <p class="region-label text-[#B08A6A] mb-4" data-i18n="huila.region">HUILA</p>
+          <h1 class="font-cinzel text-2xl md:text-3xl tracking-wide text-[#F5F0E8] mb-2" data-i18n="huila.edition">Edición Café Crema · Suave</h1>
+          <p class="lot-label mb-10" data-i18n="huila.vol">5.5% Alc. Vol. · 330 ml</p>
+          <div class="flex flex-wrap gap-4 mb-10">
+            <button data-buy class="btn-bronze" data-i18n="huila.cta_pedir">Pedir Pergamino Huila</button>
+            <a href="donde-encontrarla.html" class="btn-ghost" data-i18n="huila.cta_donde">¿Dónde la encuentro?</a>
+          </div>
+          <div class="rule-top pt-8">
+            <p class="font-cormorant italic text-[#B8AE9C] text-base leading-relaxed">
+              Cacao · Leche tostada · Cuerpo cremoso · Final suave
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LA REGIÓN -->
+  <section class="py-24 border-b border-[#2A2520]" data-reveal>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-2xl">
+        <p class="region-label text-[#B8AE9C] mb-5" data-i18n="huila.region_title">La región</p>
+        <p class="font-body text-[#B8AE9C] text-sm leading-relaxed" data-i18n="huila.region_body">Huila está al sur, donde el café se vuelve dulce. A 1.700 metros, en las laderas del macizo colombiano, las temperaturas más bajas obligan al grano a madurar lento. El resultado: cafés con notas a cacao, panela y fruta deshidratada, con menos amargor. Huila es hoy uno de los departamentos de café de especialidad más reconocidos de Colombia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTAS DE CATA -->
+  <section class="py-24 border-b border-[#2A2520]" data-reveal>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-14 items-start">
+        <div class="img-placeholder h-56 md:h-72">
+          <img src="assets/img/labels-three-back.png" alt="Etiqueta Café Crema" class="w-full h-full object-contain card-photo" onerror="this.style.display='none'">
+        </div>
+        <div>
+          <p class="region-label text-[#B8AE9C] mb-6" data-i18n="huila.cata_title">Notas de cata</p>
+          <div class="space-y-4">
+            <div class="rule-bottom pb-4">
+              <p class="font-body text-[#F5F0E8] text-sm leading-relaxed" data-i18n="huila.cata_aroma">Aroma: Cacao, leche tostada, café con leche.</p>
+            </div>
+            <div class="rule-bottom pb-4">
+              <p class="font-body text-[#F5F0E8] text-sm leading-relaxed" data-i18n="huila.cata_sabor">Sabor: Cuerpo cremoso. Malta tostada y cacao. Amargor casi imperceptible.</p>
+            </div>
+            <div class="pb-4">
+              <p class="font-body text-[#F5F0E8] text-sm leading-relaxed" data-i18n="huila.cata_final">Final: Suave, ligeramente dulce.</p>
+            </div>
+          </div>
+          <div class="rule-top pt-8 mt-4">
+            <p class="region-label text-[#B8AE9C] mb-4" data-i18n="huila.maridaje_title">Maridaje sugerido</p>
+            <p class="font-body text-[#B8AE9C] text-sm leading-relaxed" data-i18n="huila.maridaje_body">Postres no demasiado dulces, queso azul suave, frutos secos. También funciona después de la cena, sustituyendo al café.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FICHA TÉCNICA -->
+  <section class="py-24 border-b border-[#2A2520]" data-reveal>
+    <div class="max-w-7xl mx-auto px-6">
+      <p class="region-label text-[#B8AE9C] mb-8" data-i18n="huila.ficha_title">Ficha técnica</p>
+      <div class="max-w-2xl">
+        <div class="ficha-row"><span class="ficha-label">Estilo</span><span class="ficha-value" data-i18n="huila.ficha_estilo">Cerveza artesanal con café — basada en malta tostada</span></div>
+        <div class="ficha-row"><span class="ficha-label">Alcohol</span><span class="ficha-value" data-i18n="huila.ficha_alcohol">5.5% Vol.</span></div>
+        <div class="ficha-row"><span class="ficha-label">Contenido</span><span class="ficha-value" data-i18n="huila.ficha_contenido">330 ml</span></div>
+        <div class="ficha-row"><span class="ficha-label">Ingredientes</span><span class="ficha-value" data-i18n="huila.ficha_ingredientes">Agua, Malta de Cebada, Lúpulo, Café Pergamino Tostado</span></div>
+        <div class="ficha-row"><span class="ficha-label">Alérgenos</span><span class="ficha-value" data-i18n="huila.ficha_alergenos">Contiene cebada (gluten)</span></div>
+        <div class="ficha-row"><span class="ficha-label">Origen del café</span><span class="ficha-value" data-i18n="huila.ficha_origen">Colombia</span></div>
+        <div class="ficha-row"><span class="ficha-label">Lote actual</span><span class="ficha-value" data-i18n="huila.ficha_lote">PGN-250525 · Elaborada 25/05/2025 · Vence 25/05/2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CROSS-SELL -->
+  <section class="py-20" data-reveal>
+    <div class="max-w-7xl mx-auto px-6">
+      <p class="font-cormorant italic text-[#B8AE9C] text-lg mb-8" data-i18n="huila.crosssell">Si te gustó Huila, prueba Pereira (más clásica) o Sierra Nevada (más intensa).</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="pereira.html"       class="btn-primary">Pereira — Dorada</a>
+        <a href="sierra-nevada.html" class="btn-red">Sierra Nevada — Reserve</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="rule-top" data-reveal>
+  <div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-14">
+      <div>
+        <p class="font-cinzel text-lg tracking-[0.15em] text-[#F5F0E8] mb-4">PERGAMINO</p>
+        <p class="font-body text-[#B8AE9C] text-xs leading-relaxed" data-i18n="footer.tagline">Cerveza artesanal con Café Pergamino colombiano. Hecha en lotes pequeños.</p>
+      </div>
+      <div>
+        <p class="region-label text-[#B8AE9C] mb-5" data-i18n="footer.col_pergamino">Pergamino</p>
+        <div class="flex flex-col gap-3">
+          <a href="ediciones.html"         class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.ediciones">Ediciones</a>
+          <a href="origen.html"            class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.origen">Origen</a>
+          <a href="donde-encontrarla.html" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.donde">Dónde encontrarla</a>
+          <a href="mailto:hola@pergamino.beer" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.contacto">Contacto</a>
+        </div>
+      </div>
+      <div>
+        <p class="region-label text-[#B8AE9C] mb-5" data-i18n="footer.col_idioma">Idioma</p>
+        <div class="flex flex-col gap-3">
+          <button data-lang="es" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors text-left">Español</button>
+          <button data-lang="fr" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors text-left">Français</button>
+          <button data-lang="en" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors text-left">English</button>
+        </div>
+      </div>
+      <div>
+        <p class="region-label text-[#B8AE9C] mb-5" data-i18n="footer.col_legal">Legal</p>
+        <div class="flex flex-col gap-3">
+          <a href="#" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.terminos">Términos y condiciones</a>
+          <a href="#" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.privacidad">Política de privacidad</a>
+          <a href="#" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.cookies">Cookies</a>
+          <a href="#" class="font-body text-xs text-[#F5F0E8]/60 hover:text-[#D4A857] transition-colors" data-i18n="footer.links.responsable">Consumo responsable</a>
+        </div>
+      </div>
+    </div>
+    <div class="rule-top pt-8 space-y-2">
+      <p class="font-body text-xs text-[#B8AE9C] leading-relaxed" data-i18n="footer.disclaimer">El exceso de alcohol es perjudicial para la salud. Prohíbase el expendio de bebidas embriagantes a menores de edad.</p>
+      <p class="font-mono text-[10px] text-[#2A2520]" data-i18n="footer.copyright">© Pergamino. Brewed with Colombian coffee, served in Brussels.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/age-gate.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/reveal.js"></script>
+</body>
+</html>

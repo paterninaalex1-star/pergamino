@@ -1,0 +1,22 @@
+{
+  "_note": "Reference copy. Working translations live in assets/js/i18n.js for file:// compatibility.",
+  "nav": { "inicio": "INICIO", "ediciones": "EDICIONES", "origen": "ORIGEN", "donde": "DÓNDE ENCONTRARLA" },
+  "age_gate": {
+    "title": "¿Tienes 18 años o más?",
+    "yes": "Entrar",
+    "no": "Salir",
+    "disclaimer": "No selecciones esta opción si compartes el dispositivo con menores."
+  },
+  "buy_modal": {
+    "title": "Próximamente disponible.",
+    "body": "Pergamino llega a Bruselas en los próximos meses. Déjanos tu correo y te avisamos.",
+    "email_placeholder": "tu@correo.com",
+    "cta": "Avísame",
+    "success": "Recibido. Te avisamos."
+  },
+  "footer": {
+    "tagline": "Cerveza artesanal con Café Pergamino colombiano. Hecha en lotes pequeños.",
+    "disclaimer": "El exceso de alcohol es perjudicial para la salud. Prohíbase el expendio de bebidas embriagantes a menores de edad.",
+    "copyright": "© Pergamino. Brewed with Colombian coffee, served in Brussels."
+  }
+}
